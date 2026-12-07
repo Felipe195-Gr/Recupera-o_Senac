@@ -1,5 +1,123 @@
-/* TODO: estilize a página aqui.
-   Requisitos mínimos (veja o enunciado):
-   - layout responsivo (mobile first);
-   - cada disciplina com aparência de "cartão";
-   - destaque visual para as disciplinas EAD. */
+:root {
+  --azul: #004a8d;
+  --azul-escuro: #00305c;
+  --laranja: #f7941d;
+  --fundo: #f3f5f8;
+  --texto: #1f2937;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+/* Cabeçalho e menu */
+header {
+  background: var(--azul);
+  color: #fff;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+header h1 { font-size: 1.4rem; }
+header p { opacity: .9; margin-bottom: 1rem; }
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}
+
+nav a {
+  display: block;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  background: var(--azul-escuro);
+  color: #fff;
+  text-decoration: none;
+  font-size: .9rem;
+}
+
+nav a:hover { background: var(--laranja); color: var(--texto); }
+
+/* Conteúdo */
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+
+#mensagem { text-align: center; padding: 1rem; color: #555; }
+
+h2 { margin-bottom: 1rem; color: var(--azul-escuro); }
+
+.fase { margin-bottom: 2rem; }
+
+.fase h3 {
+  color: var(--azul);
+  border-bottom: 3px solid var(--laranja);
+  padding-bottom: .25rem;
+  margin-bottom: .75rem;
+}
+
+/* Lista: 1 coluna no celular (mobile first) */
+.lista-disciplinas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .75rem;
+}
+
+/* Cartão */
+.cartao {
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  border-left: 5px solid var(--azul);
+  padding: .9rem 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+
+.cartao h4 { font-size: 1rem; margin-bottom: .25rem; padding-right: 3rem; }
+.cartao p { font-size: .85rem; color: #555; }
+
+/* Destaque das disciplinas EAD */
+.cartao.ead {
+  background: #fff7ea;
+  border-left-color: var(--laranja);
+}
+
+.selo-ead {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  background: var(--laranja);
+  color: var(--texto);
+  font-size: .7rem;
+  font-weight: 700;
+  padding: .1rem .5rem;
+  border-radius: 999px;
+}
+
+footer {
+  background: var(--azul-escuro);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  font-size: .85rem;
+}
+
+/* Tablet: 2 colunas */
+@media (min-width: 600px) {
+  header h1 { font-size: 1.8rem; }
+  .lista-disciplinas { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Desktop: 3 colunas */
+@media (min-width: 960px) {
+  .lista-disciplinas { grid-template-columns: repeat(3, 1fr); }
+}
